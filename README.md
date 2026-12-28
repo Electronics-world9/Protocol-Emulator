@@ -1,42 +1,34 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# Protocol Emulator ASIC
 
-# Tiny Tapeout Verilog Project Template
+A small reprogrammable pin engine for the Jane Street Protocol Emulator ASIC Competition, fabricated through Tiny Tapeout. The protocol lives in the program, not in the silicon.
 
-- [Read the documentation for project](docs/info.md)
+Status: planning. Nothing is built yet.
 
-## What is Tiny Tapeout?
+## Goals
+- Run UART, SPI and I2C as programs on the same hardware
+- Allow new protocols to be loaded after fabrication
+- Run two engines in parallel
+- Verify the hardware against a Python model using random tests
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+## Target
+| Process | IHP 130 nm CMOS5L |
+| Area | 8x4 tiles (about 1.0 mm²) |
+| Pins | 8 in, 8 out, 8 bidirectional, clock, reset |
+| Deadline | 18 January 2027 |
 
-To learn more and get started, visit https://tinytapeout.com.
+## Planned architecture (draft)
+- Program memory, loaded from outside (size to be decided)
+- Simple core, one instruction per clock, no pipeline
+- Shift registers
+- Pin control and clock divider
 
-## Set up your Verilog project
+## Roadmap
+1. Define the instruction set
+2. Write the Python model and assembler
+3. Build one engine in Verilog and test it
+4. Add the second engine
+5. Random tests, gate-level simulation, GDS and precheck
+6. Finish the write-up
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
-
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
-
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+## Team
+Solo for now. Collaborators are welcome: open an issue.
